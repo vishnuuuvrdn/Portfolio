@@ -1,0 +1,68 @@
+.portrait {
+    width: 200px;
+    border-radius: 28px;
+}
+
+.timeline {
+    list-style: none;
+    margin: 0 0 0 4px;
+    padding: 0 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-left: 1px dotted rgba(42, 37, 30, 0.4);
+}
+
+.timeline li {
+    position: relative;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.tl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tl-head h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.tl-head .pill {
+    padding: 7px 16px;
+    font-size: 0.85rem;
+}
+
+.tech {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 8px;
+    opacity: 0.7;
+}
+
+.desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-top: 8px;
+    opacity: 0.85;
+    max-width: 62ch;
+}
+
+@media (max-width: 900px) {
+    .portrait {
+        width: min(280px, 100%);
+    }
+}

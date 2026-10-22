@@ -1,0 +1,140 @@
+.tabbar,
+.scrim {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 19;
+    }
+
+    .tabbar {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        position: fixed;
+        z-index: 20;
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        font-family: "Inter", system-ui, sans-serif;
+        letter-spacing: -0.015em;
+    }
+
+    .tabbar * {
+        box-sizing: border-box;
+    }
+
+    .tabs {
+        flex: 1;
+        display: flex;
+        padding: 6px;
+        gap: 4px;
+        border-radius: 999px;
+        background: rgba(205, 196, 178, 0.82);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .tabs button {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 10px 4px;
+        border: 0;
+        border-radius: 999px;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.8rem;
+        opacity: 0.7;
+        cursor: pointer;
+    }
+
+    .tabs button.active {
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 1;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .hi-wrap {
+        position: relative;
+    }
+
+    .hi {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        background: var(--ink);
+        color: var(--cream);
+        font: inherit;
+        font-size: 0.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu {
+        position: absolute;
+        right: 0;
+        bottom: 84px;
+        min-width: 190px;
+        padding: 8px;
+        border-radius: 24px;
+        background: #d6cebd;
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .menu a,
+    .menu button {
+        background: none;
+        border: 0;
+        text-align: left;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 14px 18px;
+        border-radius: 16px;
+        font: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .menu a:active,
+    .menu button:active {
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    .tabs button:focus-visible,
+    .hi:focus-visible,
+    .menu a:focus-visible,
+    .menu button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+    }
+}
+
+@media (max-width: 380px) {
+    .tabs button {
+        font-size: 0.72rem;
+    }
+
+    .hi {
+        width: 64px;
+        height: 64px;
+    }
+}
