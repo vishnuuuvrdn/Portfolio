@@ -2,11 +2,11 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.85rem;
     width: fit-content;
     padding: 6px 12px;
     border-radius: 999px;
     background: rgba(47, 82, 56, 0.15);
+    font-size: 0.85rem;
 }
 
 .status i {
@@ -16,39 +16,41 @@
     background: #2f7a45;
 }
 
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 .form input,
 .form textarea {
     width: 100%;
-    background: rgba(255, 255, 255, 0.3);
     border: 1px solid var(--line);
     border-radius: 16px;
     padding: 16px 18px;
+    background: rgba(255, 255, 255, 0.3);
     color: var(--ink);
+    outline: none;
 }
 
 .form input::placeholder,
 .form textarea::placeholder {
-    color: rgba(42, 37, 30, 0.5);
+    color: rgba(42, 37, 30, 0.6);
 }
 
-.form input:focus-visible,
-.form textarea:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
+.form input:focus,
+.form textarea:focus {
+    border-color: rgba(42, 37, 30, 0.55);
+    box-shadow: 0 0 0 3px rgba(42, 37, 30, 0.1);
 }
 
 .form textarea {
-    min-height: 160px;
+    min-height: 150px;
     resize: vertical;
 }
 
-.form .pill {
-    width: fit-content;
-}
-
-@media (max-width: 900px) {
-    .form .pill {
-        width: 100%;
-        text-align: center;
-    }
+.form-error {
+    margin: 0;
+    color: #9b2c2c;
+    font-size: 0.9rem;
 }

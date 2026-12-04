@@ -1,0 +1,52 @@
+.resume-viewer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background: #f3f4f6;
+    box-sizing: border-box;
+}
+
+.resume-frame {
+    width: 100%;
+    max-width: 900px;
+    height: 90vh;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 768px) {
+    .resume-viewer {
+        padding: 1rem 0.5rem;
+    }
+
+    .resume-frame {
+        height: 85vh;
+        border-radius: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .resume-viewer {
+        padding: 0;
+    }
+
+    .resume-frame {
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .resume-viewer {
+        background: #111827;
+    }
+
+    .resume-frame {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+}
